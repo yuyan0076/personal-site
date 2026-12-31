@@ -39,11 +39,11 @@ function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){retur
 function pct(v){v=+v||0;return (v>0?'+':'')+v.toFixed(2)+'%'}
 function cls(v){return v>=0?'up':'down'}
 function toast(m){var t=document.getElementById('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove('show')},2200)}
-function jsonp(url){return new Promise(function(res,rej){var cb='cb'+Date.now()+Math.floor(Math.random()*1e6),s=document.createElement('script');var to=setTimeout(function(){cleanup();rej(new Error('timeout'))},8000);function cleanup(){clearTimeout(to);delete window[cb];s.remove()}window[cb]=function(d){cleanup();res(d)};s.onerror=function(){cleanup();rej(new Error('load'))};s.src=url+(url.indexOf('?')<0?'?':'&')+'cb='+cb;document.head.appendChild(s)})}
+function jsonp(url){return new Promise(function(res,rej){var cb='cb'+Date.now()+Math.floor(Math.random()*1e6),s=document.createElement('script');var to=setTimeout(function(){cleanup();rej(new Error('timeout'))},15000);function cleanup(){clearTimeout(to);delete window[cb];s.remove()}window[cb]=function(d){cleanup();res(d)};s.onerror=function(){cleanup();rej(new Error('load'))};s.src=url+(url.indexOf('?')<0?'?':'&')+'cb='+cb;document.head.appendChild(s)})}
 var EM='https://push2.eastmoney.com/api/qt/';
 function boardUrl(po,pz){return EM+'clist/get?pn=1&pz='+pz+'&po='+po+'&np=1&fltt=2&invt=2&fid=f3&fs='+encodeURIComponent('m:90+t:3+f:!50')+'&fields=f12,f14,f3,f62,f104,f105,f128,f140,f136'}
 function mapBoard(d){return (d&&d.data&&d.data.diff||[]).map(function(x){return{code:x.f12,name:x.f14,pct:+x.f3||0,flow:(+x.f62||0)/1e8,up:x.f104,down:x.f105,leader:x.f128||'—',leaderCode:x.f140||'',leaderPct:+x.f136||0,desc:'领涨 '+ (x.f128||'—')+' · 上涨 '+(x.f104==null?'—':x.f104)+' / 下跌 '+(x.f105==null?'—':x.f105)}})}
-function load(manual){
+function load(manual,retried){
  if(S.sampleMode){S.concepts=SAMPLE;S.losers=SAMPLE.slice().reverse();S.indices=SAMPLE_IDX;S.live=false;S.source='示例数据（示例模式）';S.cache={};render();if(manual)toast('已切换为示例数据');return Promise.resolve()}
  S.source='东方财富接口加载中…';renderSrc();
  return Promise.allSettled([jsonp(boardUrl(1,30)),jsonp(boardUrl(0,15)),jsonp(EM+'ulist.np/get?fltt=2&secids=1.000001,0.399001,0.399006&fields=f12,f14,f2,f3,f4')]).then(function(r){
@@ -53,7 +53,7 @@ function load(manual){
    if(idx&&idx.length)S.indices=idx.map(function(x){return{name:x.f14,code:x.f12,v:+x.f2||0,pct:+x.f3||0,chg:+x.f4||0}});
    S.source='东方财富公开接口 · '+new Date().toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit',second:'2-digit'})+(idx?'':'（指数为示例）');
    if(manual)toast('已刷新东方财富数据');
-  }else{S.concepts=SAMPLE;S.losers=SAMPLE.slice().reverse();S.indices=SAMPLE_IDX;S.live=false;S.source='示例数据（东财接口不可用）';if(manual)toast('接口不可用，已显示示例数据')}
+  }else if(!retried){return load(manual,true)}else{S.concepts=SAMPLE;S.losers=SAMPLE.slice().reverse();S.indices=SAMPLE_IDX;S.live=false;S.source='示例数据（东财接口不可用）';if(manual)toast('接口不可用，已显示示例数据')}
   if(!S.sel||!findConcept(S.sel))S.sel=S.concepts[0]&&S.concepts[0].code;render();});}
 function findConcept(code){return S.concepts.concat(S.losers).filter(function(c){return c.code===code})[0]}
 function loadStocks(c){if(!c||S.cache[c.code])return Promise.resolve();S.cache[c.code]='loading';
