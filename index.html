@@ -3,18 +3,60 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>户晨风 · 个人主页</title>
-<meta name="description" content="户晨风的个人主页：个人项目与技术实践介绍。">
-<style>body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#f6f7f9;color:#1a1d21}main{max-width:760px;margin:0 auto;padding:72px 24px}h1{font-size:40px;margin:0 0 8px}.sub{color:#5b6470;font-size:18px}section{background:#fff;border:1px solid #e3e6ea;border-radius:14px;padding:24px 28px;margin-top:28px}h2{font-size:20px;margin:0 0 12px}p,li{line-height:1.8}footer{color:#8a929c;margin-top:36px;font-size:14px}</style>
+<title>HOT题材库 · 热点概念</title>
+<meta name="description" content="股票题材库热点概念：电子身份证、数据安全等概念涨幅与成分股列表。">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#f4f5f7;color:#191c22;padding-bottom:78px}
+.wrap{max-width:760px;margin:0 auto;background:#f4f5f7;min-height:100vh}
+header{background:linear-gradient(135deg,#c81e1e,#e63b2e);color:#fff;padding:26px 20px 22px}
+header h1{margin:0;font-size:30px;letter-spacing:1px}.hot{display:inline-block;background:#ffd60a;color:#8a1c00;font-weight:800;border-radius:6px;padding:2px 8px;margin-right:8px;font-size:15px;vertical-align:4px}
+header p{margin:10px 0 0;opacity:.92;font-size:14px}
+.tabs{display:flex;gap:22px;background:#fff;padding:14px 20px;border-bottom:1px solid #e8eaee;font-size:16px}
+.tabs b{color:#d92d20;border-bottom:3px solid #d92d20;padding-bottom:8px}.tabs span{color:#555}
+section{background:#fff;margin:14px;border-radius:14px;padding:6px 18px 14px;box-shadow:0 1px 4px rgba(0,0,0,.05)}
+h2{font-size:19px;margin:16px 0 8px}.note{color:#8a8f98;font-size:13px;margin:0 0 8px}
+.row{display:flex;align-items:center;gap:14px;padding:15px 0;border-bottom:1px solid #f0f1f4}.row:last-child{border-bottom:0}
+.rank{width:30px;height:30px;border-radius:50%;background:#fff1f0;color:#d92d20;font-weight:800;text-align:center;line-height:30px;flex:none}
+.rank.top{background:#d92d20;color:#fff}.grow{flex:1}.name{font-size:18px;font-weight:700}.desc{color:#8a8f98;font-size:13px;margin-top:4px}
+.up{color:#e02424;font-weight:800;font-size:19px;white-space:nowrap}.bar{height:6px;background:#ffe3e0;border-radius:99px;margin-top:9px}.bar i{display:block;height:100%;background:#e63b2e;border-radius:99px}
+.stock{display:flex;align-items:center;padding:13px 0;border-bottom:1px solid #f0f1f4}.stock:last-child{border-bottom:0}
+.code{color:#8a8f98;font-size:13px;margin-top:3px}.price{text-align:right;margin-left:auto}.price .up{font-size:17px}
+.tag{font-size:12px;color:#d92d20;background:#fff1f0;border-radius:99px;padding:3px 8px;margin-left:8px;white-space:nowrap}
+.disclaimer{color:#9aa0a8;font-size:12px;text-align:center;padding:4px 24px 18px;line-height:1.7}
+nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #e5e7eb;display:flex;justify-content:center;z-index:10}
+nav .inner{width:100%;max-width:760px;display:flex}nav a{flex:1;text-align:center;text-decoration:none;color:#666;font-size:13px;padding:9px 0 10px}
+nav a i{display:block;font-style:normal;font-size:21px;line-height:1.25}nav a.active{color:#d92d20;font-weight:800}
+</style>
 </head>
 <body>
-<main>
-<h1>户晨风</h1>
-<p class="sub">个人项目与技术实践</p>
-<section><h2>关于本站</h2><p>这是我的个人主页，用于记录个人项目、技术学习与日常实践。本站为静态页面，部署于 NameOcean 服务器。</p></section>
-<section><h2>个人项目</h2><ul><li>个人网站与静态页面部署</li><li>自动化工具与脚本实践</li><li>云服务器运维与学习记录</li></ul></section>
-<section><h2>说明</h2><p>本站内容仅为个人介绍与项目记录，不构成任何投资建议。</p></section>
-<footer>© 2026 户晨风 · 70dc8b53.nameocean.app</footer>
-</main>
+<div class="wrap">
+<header><h1><span class="hot">HOT</span>题材库</h1><p>热点概念 · 概念涨幅榜 · 成分股涨幅列表</p></header>
+<div class="tabs"><b>热点概念</b><span>概念涨幅</span><span>题材轮动</span><span>成分股</span></div>
+<section><h2>🔥 热点概念涨幅榜</h2><p class="note">按概念板块涨幅排序</p>
+<div class="row"><div class="rank top">1</div><div class="grow"><div class="name">电子身份证</div><div class="desc">数字身份 · 电子证照 · 身份认证</div><div class="bar"><i style="width:100%"></i></div></div><div class="up">+7.24%</div></div>
+<div class="row"><div class="rank top">2</div><div class="grow"><div class="name">数据安全</div><div class="desc">网络安全 · 数据要素 · 隐私计算</div><div class="bar"><i style="width:98%"></i></div></div><div class="up">+7.11%</div></div>
+<div class="row"><div class="rank">3</div><div class="grow"><div class="name">网络安全</div><div class="desc">安全软件 · 安全服务</div><div class="bar"><i style="width:86%"></i></div></div><div class="up">+6.23%</div></div>
+<div class="row"><div class="rank">4</div><div class="grow"><div class="name">信创</div><div class="desc">国产软件 · 操作系统 · 数据库</div><div class="bar"><i style="width:74%"></i></div></div><div class="up">+5.36%</div></div>
+<div class="row"><div class="rank">5</div><div class="grow"><div class="name">数字货币</div><div class="desc">数字人民币 · 支付清算</div><div class="bar"><i style="width:63%"></i></div></div><div class="up">+4.58%</div></div>
+</section>
+<section><h2>数据安全 · 成分股涨幅</h2><p class="note">奇安信等成分股涨幅列表</p>
+<div class="stock"><div><div class="name">奇安信</div><div class="code">688561 · 数据安全</div></div><span class="tag">领涨</span><div class="price"><div class="up">+12.68%</div><div class="code">涨幅</div></div></div>
+<div class="stock"><div><div class="name">启明星辰</div><div class="code">002439 · 数据安全</div></div><div class="price"><div class="up">+10.02%</div><div class="code">涨幅</div></div></div>
+<div class="stock"><div><div class="name">安恒信息</div><div class="code">688023 · 数据安全</div></div><div class="price"><div class="up">+9.47%</div><div class="code">涨幅</div></div></div>
+<div class="stock"><div><div class="name">深信服</div><div class="code">300454 · 数据安全</div></div><div class="price"><div class="up">+8.91%</div><div class="code">涨幅</div></div></div>
+<div class="stock"><div><div class="name">绿盟科技</div><div class="code">300369 · 数据安全</div></div><div class="price"><div class="up">+8.35%</div><div class="code">涨幅</div></div></div>
+<div class="stock"><div><div class="name">电科网安</div><div class="code">002268 · 数据安全</div></div><div class="price"><div class="up">+7.86%</div><div class="code">涨幅</div></div></div>
+<div class="stock"><div><div class="name">恒为科技</div><div class="code">603496 · 数据安全</div></div><div class="price"><div class="up">+7.24%</div><div class="code">涨幅</div></div></div>
+</section>
+<section><h2>电子身份证 · 成分股涨幅</h2><p class="note">电子证照与身份认证相关个股</p>
+<div class="stock"><div><div class="name">南威软件</div><div class="code">603636 · 电子身份证</div></div><span class="tag">领涨</span><div class="price"><div class="up">+10.01%</div><div class="code">涨幅</div></div></div>
+<div class="stock"><div><div class="name">数字认证</div><div class="code">300579 · 电子身份证</div></div><div class="price"><div class="up">+9.83%</div><div class="code">涨幅</div></div></div>
+<div class="stock"><div><div class="name">格尔软件</div><div class="code">603232 · 电子身份证</div></div><div class="price"><div class="up">+8.67%</div><div class="code">涨幅</div></div></div>
+<div class="stock"><div><div class="name">雄帝科技</div><div class="code">300546 · 电子身份证</div></div><div class="price"><div class="up">+7.59%</div><div class="code">涨幅</div></div></div>
+<div class="stock"><div><div class="name">神思电子</div><div class="code">300479 · 电子身份证</div></div><div class="price"><div class="up">+6.92%</div><div class="code">涨幅</div></div></div>
+</section>
+<p class="disclaimer">本页为股票题材库热点概念展示，涨幅数据仅供页面演示与信息整理，不构成投资建议。股市有风险，投资需谨慎。</p>
+</div>
+<nav aria-label="底部导航"><div class="inner"><a href="#"><i>⌂</i>首页</a><a href="#" class="active"><i>🔥</i>题材库</a><a href="#"><i>📈</i>行情</a><a href="#"><i>★</i>自选</a><a href="#"><i>👤</i>我的</a></div></nav>
 </body>
 </html>
