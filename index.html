@@ -56,7 +56,7 @@ function load(manual,retried){
   }else if(!retried){return load(manual,true)}else{S.concepts=SAMPLE;S.losers=SAMPLE.slice().reverse();S.indices=SAMPLE_IDX;S.live=false;S.source='示例数据（东财接口不可用）';if(manual)toast('接口不可用，已显示示例数据')}
   if(!S.sel||!findConcept(S.sel))S.sel=S.concepts[0]&&S.concepts[0].code;render();if(S.tab==='stocks')loadStocks(findConcept(S.sel));Object.keys(S.expanded).forEach(function(k){if(S.expanded[k]&&k.charAt(0)==='c')loadStocks(findConcept(k.slice(1)))});});}
 function findConcept(code){return S.concepts.concat(S.losers).filter(function(c){return c.code===code})[0]}
-function loadStocks(c){if(!c||S.cache[c.code])return Promise.resolve();S.cache[c.code]='loading';
+function loadStocks(c){if(!c||S.cache[c.code])return Promise.resolve();S.cache[c.code]='loading';setTimeout(render,0);
  if(!S.live||String(c.code).indexOf('BK')!==0){S.cache[c.code]=(c.stocks||[[c.leader,c.leaderCode||'—',c.leaderPct]]).map(function(a){return{name:a[0],code:a[1],pct:a[2],price:null,flow:null}});return Promise.resolve()}
  return jsonp(EM+'clist/get?pn=1&pz=12&po=1&np=1&fltt=2&invt=2&fid=f3&fs=b:'+c.code+'&fields=f12,f14,f2,f3,f62').then(function(d){
   var a=(d.data&&d.data.diff||[]).map(function(x){return{name:x.f14,code:x.f12,price:+x.f2||null,pct:+x.f3||0,flow:(+x.f62||0)/1e8}});
