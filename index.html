@@ -19,7 +19,7 @@ nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid 
 #toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(20px);background:rgba(0,0,0,.82);color:#fff;padding:10px 18px;border-radius:99px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:20;white-space:nowrap}#toast.show{opacity:1;transform:translateX(-50%)}
 </style></head><body><div class="wrap">
 <header><h1><span class="hot">HOT</span><span id="pageTitle">题材库</span></h1><p id="pageSub">热点概念 · 概念涨幅榜 · 成分股涨幅列表</p>
-<div class="src"><span id="srcBadge">数据加载中…</span><button data-act="refresh" type="button">↻ 刷新数据</button></div></header>
+<div class="src"><span id="srcBadge">示例数据（加载中…）</span><button data-act="refresh" type="button">↻ 刷新数据</button></div></header>
 <main id="app"></main>
 <p class="disclaimer">数据优先取自东方财富公开接口（push2.eastmoney.com）；接口不可用或开启示例模式时，页面明确标注「示例数据」。仅供信息整理，不构成投资建议。股市有风险，投资需谨慎。</p></div>
 <nav aria-label="底部导航"><div class="inner" id="nav"></div></nav><div id="toast" role="status"></div>
@@ -44,8 +44,8 @@ var EM='https://push2.eastmoney.com/api/qt/';
 function boardUrl(po,pz){return EM+'clist/get?pn=1&pz='+pz+'&po='+po+'&np=1&fltt=2&invt=2&fid=f3&fs='+encodeURIComponent('m:90+t:3+f:!50')+'&fields=f12,f14,f3,f62,f104,f105,f128,f140,f136'}
 function mapBoard(d){return (d&&d.data&&d.data.diff||[]).map(function(x){return{code:x.f12,name:x.f14,pct:+x.f3||0,flow:(+x.f62||0)/1e8,up:x.f104,down:x.f105,leader:x.f128||'—',leaderCode:x.f140||'',leaderPct:+x.f136||0,desc:'领涨 '+ (x.f128||'—')+' · 上涨 '+(x.f104==null?'—':x.f104)+' / 下跌 '+(x.f105==null?'—':x.f105)}})}
 function load(manual,retried){
- if(S.sampleMode){S.concepts=SAMPLE;S.losers=SAMPLE.slice().reverse();S.indices=SAMPLE_IDX;S.live=false;S.source='示例数据（示例模式）';S.cache={};render();if(manual)toast('已切换为示例数据');return Promise.resolve()}
- S.source='东方财富接口加载中…';renderSrc();
+ if(S.sampleMode){S.concepts=SAMPLE;S.losers=SAMPLE.slice().reverse();S.indices=SAMPLE_IDX;S.live=false;S.source='示例数据（示例模式）';S.cache={};if(!S.sel||!findConcept(S.sel))S.sel=S.concepts[0]&&S.concepts[0].code;render();if(S.tab==='stocks')loadStocks(findConcept(S.sel));Object.keys(S.expanded).forEach(function(k){if(S.expanded[k]&&k.charAt(0)==='c')loadStocks(findConcept(k.slice(1)))});if(manual)toast('已切换为示例数据');return Promise.resolve()}
+ S.source=S.live?'东方财富接口加载中…':'示例数据（东方财富接口加载中…）';renderSrc();
  return Promise.allSettled([jsonp(boardUrl(1,30)),jsonp(boardUrl(0,15)),jsonp(EM+'ulist.np/get?fltt=2&secids=1.000001,0.399001,0.399006&fields=f12,f14,f2,f3,f4')]).then(function(r){
   var c=r[0].status==='fulfilled'?mapBoard(r[0].value):[];
   if(c.length){S.concepts=c;S.live=true;S.cache={};var l=r[1].status==='fulfilled'?mapBoard(r[1].value):[];S.losers=l.length?l:c.slice().reverse();
@@ -54,7 +54,7 @@ function load(manual,retried){
    S.source='东方财富公开接口 · '+new Date().toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit',second:'2-digit'})+(idx?'':'（指数为示例）');
    if(manual)toast('已刷新东方财富数据');
   }else if(!retried){return load(manual,true)}else{S.concepts=SAMPLE;S.losers=SAMPLE.slice().reverse();S.indices=SAMPLE_IDX;S.live=false;S.source='示例数据（东财接口不可用）';if(manual)toast('接口不可用，已显示示例数据')}
-  if(!S.sel||!findConcept(S.sel))S.sel=S.concepts[0]&&S.concepts[0].code;render();});}
+  if(!S.sel||!findConcept(S.sel))S.sel=S.concepts[0]&&S.concepts[0].code;render();if(S.tab==='stocks')loadStocks(findConcept(S.sel));Object.keys(S.expanded).forEach(function(k){if(S.expanded[k]&&k.charAt(0)==='c')loadStocks(findConcept(k.slice(1)))});});}
 function findConcept(code){return S.concepts.concat(S.losers).filter(function(c){return c.code===code})[0]}
 function loadStocks(c){if(!c||S.cache[c.code])return Promise.resolve();S.cache[c.code]='loading';
  if(!S.live||String(c.code).indexOf('BK')!==0){S.cache[c.code]=(c.stocks||[[c.leader,c.leaderCode||'—',c.leaderPct]]).map(function(a){return{name:a[0],code:a[1],pct:a[2],price:null,flow:null}});return Promise.resolve()}
@@ -66,7 +66,7 @@ function isWatched(code){return S.watch.some(function(w){return w.code===code})}
 function stockHTML(st,concept){var open=S.expanded['st'+st.code];
  return '<div class="stock"><button type="button" class="main" data-act="stock" data-code="'+esc(st.code)+'" aria-expanded="'+!!open+'"><div class="name">'+esc(st.name)+(st.sample?' <span class="desc">（示例）</span>':'')+'</div><div class="code">'+esc(st.code)+' · '+esc(concept||'')+(st.price?' · 现价 '+st.price.toFixed(2):'')+'</div></button><span class="pct '+cls(st.pct)+'">'+pct(st.pct)+'</span><button type="button" class="star'+(isWatched(st.code)?' on':'')+'" data-act="star" data-code="'+esc(st.code)+'" data-name="'+esc(st.name)+'" data-pct="'+st.pct+'" data-concept="'+esc(concept||'')+'" aria-label="'+(isWatched(st.code)?'取消自选':'加入自选')+esc(st.name)+'">'+(isWatched(st.code)?'★':'☆')+'</button></div>'
  +(open?'<div class="detail">'+esc(st.name)+'（'+esc(st.code)+'）涨跌幅 <b class="'+cls(st.pct)+'">'+pct(st.pct)+'</b>'+(st.price?'，现价 '+st.price.toFixed(2):'')+(st.flow!=null?'，主力净流入 '+st.flow.toFixed(2)+' 亿元':'')+'。点右侧星标可'+(isWatched(st.code)?'取消自选':'加入自选')+'，在底部「自选」页查看。</div>':'')}
-function stocksHTML(c){var a=S.cache[c.code];if(!a||a==='loading')return '<p class="note">成分股加载中…</p>';return a.map(function(st){return stockHTML(st,c.name)}).join('')}
+function stocksHTML(c){var a=S.cache[c.code];if(!a||a==='loading')return '<p class="note">成分股加载中…</p>';return '<p class="note">共 '+a.length+' 只成分股（按涨幅显示）</p>'+a.map(function(st){return stockHTML(st,c.name)}).join('')}
 function conceptHTML(c,i){var open=S.expanded['c'+c.code],max=Math.max.apply(null,S.concepts.map(function(x){return Math.abs(x.pct)}).concat([1]));
  return '<button type="button" class="row" data-act="concept" data-code="'+esc(c.code)+'" aria-expanded="'+!!open+'"><span class="rank'+(i<3?' top':'')+'">'+(i+1)+'</span><span class="grow"><span class="name">'+esc(c.name)+'</span><div class="desc">'+esc(c.desc||'')+'</div><div class="bar"><i style="width:'+Math.min(100,Math.abs(c.pct)/max*100)+'%'+(c.pct<0?';background:#0a9d58':'')+'"></i></div></span><span class="pct '+cls(c.pct)+'">'+pct(c.pct)+'</span><span class="chev">'+(open?'▾ 收起':'▸ 展开')+'</span></button>'
  +(open?'<div class="detail">领涨股 '+esc(c.leader)+' <b class="'+cls(c.leaderPct)+'">'+pct(c.leaderPct)+'</b> · 主力净流入 '+(+c.flow||0).toFixed(2)+' 亿元 · 上涨 '+(c.up==null?'—':c.up)+' 家 / 下跌 '+(c.down==null?'—':c.down)+' 家</div><div>'+stocksHTML(c)+'</div>':'')}
@@ -111,7 +111,7 @@ document.addEventListener('click',function(e){var b=e.target.closest('[data-act]
  else if(act==='star'){if(isWatched(code)){S.watch=S.watch.filter(function(w){return w.code!==code});toast('已取消自选 '+b.dataset.name)}else{S.watch.push({code:code,name:b.dataset.name,pct:+b.dataset.pct,concept:b.dataset.concept});toast('已加入自选 '+b.dataset.name)}try{localStorage.setItem('hot-watch',JSON.stringify(S.watch))}catch(err){}render()}
  else if(act==='sort'){S.sortDesc=!S.sortDesc;render();toast('已按涨幅'+(S.sortDesc?'从高到低':'从低到高')+'排序')}
  else if(act==='clearq'){S.query='';render()}
- else if(act==='clearWatch'){S.watch=[];try{localStorage.removeItem('hot-watch')}catch(err){}render();toast('自选已清空')}
+ else if(act==='clearWatch'){if(!confirm('确定要清空全部自选股吗？此操作不可撤销。'))return;S.watch=[];try{localStorage.removeItem('hot-watch')}catch(err){}render();toast('自选已清空')}
  else if(act==='refresh'){toast('正在刷新…');load(true)}
  else if(act==='auto'){S.auto=!S.auto;clearInterval(S.timer);if(S.auto)S.timer=setInterval(function(){load(false)},60000);render();toast('自动刷新已'+(S.auto?'开启（每60秒）':'关闭'))}
  else if(act==='sample'){S.sampleMode=!S.sampleMode;load(true)}});
