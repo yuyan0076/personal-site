@@ -1,62 +1,119 @@
 <!doctype html>
-<html lang="zh-CN">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HOT题材库 · 热点概念</title>
-<meta name="description" content="股票题材库热点概念：电子身份证、数据安全等概念涨幅与成分股列表。">
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HOT题材库 · 热点概念</title><meta name="description" content="热点概念、概念涨幅、题材轮动与成分股，数据来自东方财富公开接口，失败时标注示例数据。">
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#f4f5f7;color:#191c22;padding-bottom:78px}
-.wrap{max-width:760px;margin:0 auto;background:#f4f5f7;min-height:100vh}
-header{background:linear-gradient(135deg,#c81e1e,#e63b2e);color:#fff;padding:26px 20px 22px}
-header h1{margin:0;font-size:30px;letter-spacing:1px}.hot{display:inline-block;background:#ffd60a;color:#8a1c00;font-weight:800;border-radius:6px;padding:2px 8px;margin-right:8px;font-size:15px;vertical-align:4px}
-header p{margin:10px 0 0;opacity:.92;font-size:14px}
-.tabs{display:flex;gap:22px;background:#fff;padding:14px 20px;border-bottom:1px solid #e8eaee;font-size:16px}
-.tabs b{color:#d92d20;border-bottom:3px solid #d92d20;padding-bottom:8px}.tabs span{color:#555}
-section{background:#fff;margin:14px;border-radius:14px;padding:6px 18px 14px;box-shadow:0 1px 4px rgba(0,0,0,.05)}
-h2{font-size:19px;margin:16px 0 8px}.note{color:#8a8f98;font-size:13px;margin:0 0 8px}
-.row{display:flex;align-items:center;gap:14px;padding:15px 0;border-bottom:1px solid #f0f1f4}.row:last-child{border-bottom:0}
-.rank{width:30px;height:30px;border-radius:50%;background:#fff1f0;color:#d92d20;font-weight:800;text-align:center;line-height:30px;flex:none}
-.rank.top{background:#d92d20;color:#fff}.grow{flex:1}.name{font-size:18px;font-weight:700}.desc{color:#8a8f98;font-size:13px;margin-top:4px}
-.up{color:#e02424;font-weight:800;font-size:19px;white-space:nowrap}.bar{height:6px;background:#ffe3e0;border-radius:99px;margin-top:9px}.bar i{display:block;height:100%;background:#e63b2e;border-radius:99px}
-.stock{display:flex;align-items:center;padding:13px 0;border-bottom:1px solid #f0f1f4}.stock:last-child{border-bottom:0}
-.code{color:#8a8f98;font-size:13px;margin-top:3px}.price{text-align:right;margin-left:auto}.price .up{font-size:17px}
-.tag{font-size:12px;color:#d92d20;background:#fff1f0;border-radius:99px;padding:3px 8px;margin-left:8px;white-space:nowrap}
-.disclaimer{color:#9aa0a8;font-size:12px;text-align:center;padding:4px 24px 18px;line-height:1.7}
-nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #e5e7eb;display:flex;justify-content:center;z-index:10}
-nav .inner{width:100%;max-width:760px;display:flex}nav a{flex:1;text-align:center;text-decoration:none;color:#666;font-size:13px;padding:9px 0 10px}
-nav a i{display:block;font-style:normal;font-size:21px;line-height:1.25}nav a.active{color:#d92d20;font-weight:800}
-</style>
-</head>
-<body>
-<div class="wrap">
-<header><h1><span class="hot">HOT</span>题材库</h1><p>热点概念 · 概念涨幅榜 · 成分股涨幅列表</p></header>
-<div class="tabs"><b>热点概念</b><span>概念涨幅</span><span>题材轮动</span><span>成分股</span></div>
-<section><h2>🔥 热点概念涨幅榜</h2><p class="note">按概念板块涨幅排序</p>
-<div class="row"><div class="rank top">1</div><div class="grow"><div class="name">电子身份证</div><div class="desc">数字身份 · 电子证照 · 身份认证</div><div class="bar"><i style="width:100%"></i></div></div><div class="up">+7.24%</div></div>
-<div class="row"><div class="rank top">2</div><div class="grow"><div class="name">数据安全</div><div class="desc">网络安全 · 数据要素 · 隐私计算</div><div class="bar"><i style="width:98%"></i></div></div><div class="up">+7.11%</div></div>
-<div class="row"><div class="rank">3</div><div class="grow"><div class="name">网络安全</div><div class="desc">安全软件 · 安全服务</div><div class="bar"><i style="width:86%"></i></div></div><div class="up">+6.23%</div></div>
-<div class="row"><div class="rank">4</div><div class="grow"><div class="name">信创</div><div class="desc">国产软件 · 操作系统 · 数据库</div><div class="bar"><i style="width:74%"></i></div></div><div class="up">+5.36%</div></div>
-<div class="row"><div class="rank">5</div><div class="grow"><div class="name">数字货币</div><div class="desc">数字人民币 · 支付清算</div><div class="bar"><i style="width:63%"></i></div></div><div class="up">+4.58%</div></div>
-</section>
-<section><h2>数据安全 · 成分股涨幅</h2><p class="note">奇安信等成分股涨幅列表</p>
-<div class="stock"><div><div class="name">奇安信</div><div class="code">688561 · 数据安全</div></div><span class="tag">领涨</span><div class="price"><div class="up">+12.68%</div><div class="code">涨幅</div></div></div>
-<div class="stock"><div><div class="name">启明星辰</div><div class="code">002439 · 数据安全</div></div><div class="price"><div class="up">+10.02%</div><div class="code">涨幅</div></div></div>
-<div class="stock"><div><div class="name">安恒信息</div><div class="code">688023 · 数据安全</div></div><div class="price"><div class="up">+9.47%</div><div class="code">涨幅</div></div></div>
-<div class="stock"><div><div class="name">深信服</div><div class="code">300454 · 数据安全</div></div><div class="price"><div class="up">+8.91%</div><div class="code">涨幅</div></div></div>
-<div class="stock"><div><div class="name">绿盟科技</div><div class="code">300369 · 数据安全</div></div><div class="price"><div class="up">+8.35%</div><div class="code">涨幅</div></div></div>
-<div class="stock"><div><div class="name">电科网安</div><div class="code">002268 · 数据安全</div></div><div class="price"><div class="up">+7.86%</div><div class="code">涨幅</div></div></div>
-<div class="stock"><div><div class="name">恒为科技</div><div class="code">603496 · 数据安全</div></div><div class="price"><div class="up">+7.24%</div><div class="code">涨幅</div></div></div>
-</section>
-<section><h2>电子身份证 · 成分股涨幅</h2><p class="note">电子证照与身份认证相关个股</p>
-<div class="stock"><div><div class="name">南威软件</div><div class="code">603636 · 电子身份证</div></div><span class="tag">领涨</span><div class="price"><div class="up">+10.01%</div><div class="code">涨幅</div></div></div>
-<div class="stock"><div><div class="name">数字认证</div><div class="code">300579 · 电子身份证</div></div><div class="price"><div class="up">+9.83%</div><div class="code">涨幅</div></div></div>
-<div class="stock"><div><div class="name">格尔软件</div><div class="code">603232 · 电子身份证</div></div><div class="price"><div class="up">+8.67%</div><div class="code">涨幅</div></div></div>
-<div class="stock"><div><div class="name">雄帝科技</div><div class="code">300546 · 电子身份证</div></div><div class="price"><div class="up">+7.59%</div><div class="code">涨幅</div></div></div>
-<div class="stock"><div><div class="name">神思电子</div><div class="code">300479 · 电子身份证</div></div><div class="price"><div class="up">+6.92%</div><div class="code">涨幅</div></div></div>
-</section>
-<p class="disclaimer">本页为股票题材库热点概念展示，涨幅数据仅供页面演示与信息整理，不构成投资建议。股市有风险，投资需谨慎。</p>
-</div>
-<nav aria-label="底部导航"><div class="inner"><a href="#"><i>⌂</i>首页</a><a href="#" class="active"><i>🔥</i>题材库</a><a href="#"><i>📈</i>行情</a><a href="#"><i>★</i>自选</a><a href="#"><i>👤</i>我的</a></div></nav>
-</body>
-</html>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#f4f5f7;color:#191c22;padding-bottom:82px}
+button{font:inherit;cursor:pointer;background:none;border:0;color:inherit}button:active{opacity:.65}.wrap{max-width:760px;margin:0 auto;min-height:100vh}
+header{background:linear-gradient(135deg,#c81e1e,#e63b2e);color:#fff;padding:24px 20px 18px}header h1{margin:0;font-size:30px}.hot{background:#ffd60a;color:#8a1c00;font-weight:800;border-radius:6px;padding:2px 8px;margin-right:8px;font-size:15px;vertical-align:4px}
+header p{margin:10px 0;opacity:.92;font-size:14px}.src{display:flex;gap:10px;align-items:center;font-size:13px}.src span{background:rgba(255,255,255,.18);padding:5px 10px;border-radius:99px}.src button{background:#fff;color:#c81e1e;font-weight:700;border-radius:99px;padding:6px 14px}
+.tabs{display:flex;gap:8px;background:#fff;padding:10px 14px;border-bottom:1px solid #e8eaee;overflow-x:auto}.tabs button{padding:8px 10px;color:#555;white-space:nowrap;border-bottom:3px solid transparent}.tabs button.on{color:#d92d20;font-weight:800;border-color:#d92d20}
+section{background:#fff;margin:14px;border-radius:14px;padding:8px 18px 14px;box-shadow:0 1px 4px rgba(0,0,0,.05)}.shead{display:flex;align-items:center;justify-content:space-between;gap:10px}h2{font-size:19px;margin:14px 0 4px}.note{color:#8a8f98;font-size:13px;margin:0 0 8px}.collapse{color:#d92d20;background:#fff1f0;border-radius:99px;padding:5px 12px;font-size:13px;white-space:nowrap}
+.row{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid #f0f1f4;width:100%;text-align:left}.rank{width:30px;height:30px;border-radius:50%;background:#fff1f0;color:#d92d20;font-weight:800;text-align:center;line-height:30px;flex:none}.rank.top{background:#d92d20;color:#fff}.grow{flex:1;min-width:0}.name{font-size:17px;font-weight:700}.desc{color:#8a8f98;font-size:13px;margin-top:4px}.pct{font-weight:800;font-size:18px;white-space:nowrap}.up{color:#e02424}.down{color:#0a9d58}.bar{height:6px;background:#ffe3e0;border-radius:99px;margin-top:9px}.bar i{display:block;height:100%;background:#e63b2e;border-radius:99px}.chev{color:#aaa}
+.stock{display:flex;align-items:center;gap:8px;padding:12px 0;border-bottom:1px solid #f0f1f4}.stock .main{flex:1;text-align:left;padding:0}.code{color:#8a8f98;font-size:13px;margin-top:3px}.star{font-size:22px;color:#c9ccd3;padding:4px 8px}.star.on{color:#f5a623}.detail{background:#fafbfc;border-radius:10px;padding:10px 12px;font-size:13px;color:#555;line-height:1.8;margin:0 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.chip{background:#f0f1f4;border-radius:99px;padding:7px 13px;font-size:14px}.chip.on{background:#d92d20;color:#fff;font-weight:700}
+.search{width:100%;padding:12px 14px;border:1px solid #e5e7eb;border-radius:10px;font-size:15px;margin:12px 0 4px}.btn{background:#d92d20;color:#fff;font-weight:700;border-radius:10px;padding:11px 18px}.btn.ghost{background:#fff1f0;color:#d92d20}.quick{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.quick button{background:#fff7f6;border:1px solid #ffe0dc;border-radius:12px;padding:16px;font-weight:700;color:#c81e1e}
+.idx{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}.idx button{background:#fafbfc;border-radius:12px;padding:14px 8px;text-align:center}.idx b{display:block;font-size:15px}.idx .v{font-size:19px;font-weight:800;margin:6px 0 2px}
+.setrow{display:flex;align-items:center;justify-content:space-between;padding:15px 0;border-bottom:1px solid #f0f1f4}.toggle{background:#e5e7eb;border-radius:99px;padding:6px 16px;font-weight:700;color:#666}.toggle.on{background:#d92d20;color:#fff}
+.disclaimer{color:#9aa0a8;font-size:12px;text-align:center;padding:4px 24px 18px;line-height:1.7}.empty{text-align:center;color:#8a8f98;padding:28px 0;line-height:2}
+nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #e5e7eb;display:flex;justify-content:center;z-index:10}nav .inner{width:100%;max-width:760px;display:flex}nav button{flex:1;color:#666;font-size:13px;padding:8px 0 10px}nav i{display:block;font-style:normal;font-size:21px;line-height:1.25}nav button.on{color:#d92d20;font-weight:800}
+#toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(20px);background:rgba(0,0,0,.82);color:#fff;padding:10px 18px;border-radius:99px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:20;white-space:nowrap}#toast.show{opacity:1;transform:translateX(-50%)}
+</style></head><body><div class="wrap">
+<header><h1><span class="hot">HOT</span><span id="pageTitle">题材库</span></h1><p id="pageSub">热点概念 · 概念涨幅榜 · 成分股涨幅列表</p>
+<div class="src"><span id="srcBadge">数据加载中…</span><button data-act="refresh" type="button">↻ 刷新数据</button></div></header>
+<main id="app"></main>
+<p class="disclaimer">数据优先取自东方财富公开接口（push2.eastmoney.com）；接口不可用或开启示例模式时，页面明确标注「示例数据」。仅供信息整理，不构成投资建议。股市有风险，投资需谨慎。</p></div>
+<nav aria-label="底部导航"><div class="inner" id="nav"></div></nav><div id="toast" role="status"></div>
+<script>
+var SAMPLE=[
+{code:'S1',name:'电子身份证',pct:7.24,leader:'南威软件',leaderPct:10.01,up:28,down:3,flow:8.6,desc:'数字身份 · 电子证照 · 身份认证',stocks:[['南威软件','603636',10.01],['数字认证','300579',9.83],['格尔软件','603232',8.67],['雄帝科技','300546',7.59],['神思电子','300479',6.92]]},
+{code:'S2',name:'数据安全',pct:7.11,leader:'奇安信',leaderPct:12.68,up:64,down:11,flow:15.2,desc:'网络安全 · 数据要素 · 隐私计算',stocks:[['奇安信','688561',12.68],['启明星辰','002439',10.02],['安恒信息','688023',9.47],['深信服','300454',8.91],['绿盟科技','300369',8.35],['电科网安','002268',7.86]]},
+{code:'S3',name:'网络安全',pct:6.23,leader:'启明星辰',leaderPct:10.02,up:52,down:9,flow:11.4,desc:'安全软件 · 安全服务',stocks:[['启明星辰','002439',10.02],['安恒信息','688023',9.47],['绿盟科技','300369',8.35]]},
+{code:'S4',name:'信创',pct:5.36,leader:'中国软件',leaderPct:9.98,up:88,down:20,flow:19.7,desc:'国产软件 · 操作系统 · 数据库',stocks:[['中国软件','600536',9.98],['达梦数据','688692',8.42],['麒麟信安','688152',7.15]]},
+{code:'S5',name:'数字货币',pct:4.58,leader:'四方精创',leaderPct:11.26,up:31,down:8,flow:6.3,desc:'数字人民币 · 支付清算',stocks:[['四方精创','300468',11.26],['神州信息','000555',9.97],['拉卡拉','300773',6.84]]},
+{code:'S6',name:'低空经济',pct:-1.82,leader:'万丰奥威',leaderPct:3.12,up:18,down:46,flow:-9.1,desc:'无人机 · 通航 · 空管系统',stocks:[['万丰奥威','002085',3.12],['中信海直','000099',1.46]]}];
+var SAMPLE_IDX=[{name:'上证指数',code:'000001',v:3388.12,pct:0.62,chg:20.85},{name:'深证成指',code:'399001',v:10621.4,pct:0.94,chg:98.6},{name:'创业板指',code:'399006',v:2214.73,pct:1.28,chg:27.94}];
+var S={page:'topics',tab:'hot',mtab:'up',sortDesc:true,query:'',sel:null,concepts:SAMPLE,losers:SAMPLE.slice().reverse(),indices:SAMPLE_IDX,source:'示例数据（加载中）',live:false,sampleMode:false,auto:false,timer:null,expanded:{},collapsed:{},cache:{},watch:[]};
+try{S.watch=JSON.parse(localStorage.getItem('hot-watch')||'[]')}catch(e){}
+var PAGES=[['home','⌂','首页','市场概览 · 热点速览'],['topics','🔥','题材库','热点概念 · 概念涨幅榜 · 成分股涨幅列表'],['market','📈','行情','主要指数 · 概念涨跌榜'],['watch','★','自选','我收藏的成分股'],['mine','👤','我的','设置 · 数据来源说明']];
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function pct(v){v=+v||0;return (v>0?'+':'')+v.toFixed(2)+'%'}
+function cls(v){return v>=0?'up':'down'}
+function toast(m){var t=document.getElementById('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove('show')},2200)}
+function jsonp(url){return new Promise(function(res,rej){var cb='cb'+Date.now()+Math.floor(Math.random()*1e6),s=document.createElement('script');var to=setTimeout(function(){cleanup();rej(new Error('timeout'))},8000);function cleanup(){clearTimeout(to);delete window[cb];s.remove()}window[cb]=function(d){cleanup();res(d)};s.onerror=function(){cleanup();rej(new Error('load'))};s.src=url+(url.indexOf('?')<0?'?':'&')+'cb='+cb;document.head.appendChild(s)})}
+var EM='https://push2.eastmoney.com/api/qt/';
+function boardUrl(po,pz){return EM+'clist/get?pn=1&pz='+pz+'&po='+po+'&np=1&fltt=2&invt=2&fid=f3&fs='+encodeURIComponent('m:90+t:3+f:!50')+'&fields=f12,f14,f3,f62,f104,f105,f128,f140,f136'}
+function mapBoard(d){return (d&&d.data&&d.data.diff||[]).map(function(x){return{code:x.f12,name:x.f14,pct:+x.f3||0,flow:(+x.f62||0)/1e8,up:x.f104,down:x.f105,leader:x.f128||'—',leaderCode:x.f140||'',leaderPct:+x.f136||0,desc:'领涨 '+ (x.f128||'—')+' · 上涨 '+(x.f104==null?'—':x.f104)+' / 下跌 '+(x.f105==null?'—':x.f105)}})}
+function load(manual){
+ if(S.sampleMode){S.concepts=SAMPLE;S.losers=SAMPLE.slice().reverse();S.indices=SAMPLE_IDX;S.live=false;S.source='示例数据（示例模式）';S.cache={};render();if(manual)toast('已切换为示例数据');return Promise.resolve()}
+ S.source='东方财富接口加载中…';renderSrc();
+ return Promise.allSettled([jsonp(boardUrl(1,30)),jsonp(boardUrl(0,15)),jsonp(EM+'ulist.np/get?fltt=2&secids=1.000001,0.399001,0.399006&fields=f12,f14,f2,f3,f4')]).then(function(r){
+  var c=r[0].status==='fulfilled'?mapBoard(r[0].value):[];
+  if(c.length){S.concepts=c;S.live=true;S.cache={};var l=r[1].status==='fulfilled'?mapBoard(r[1].value):[];S.losers=l.length?l:c.slice().reverse();
+   var idx=r[2].status==='fulfilled'&&r[2].value.data&&r[2].value.data.diff;
+   if(idx&&idx.length)S.indices=idx.map(function(x){return{name:x.f14,code:x.f12,v:+x.f2||0,pct:+x.f3||0,chg:+x.f4||0}});
+   S.source='东方财富公开接口 · '+new Date().toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit',second:'2-digit'})+(idx?'':'（指数为示例）');
+   if(manual)toast('已刷新东方财富数据');
+  }else{S.concepts=SAMPLE;S.losers=SAMPLE.slice().reverse();S.indices=SAMPLE_IDX;S.live=false;S.source='示例数据（东财接口不可用）';if(manual)toast('接口不可用，已显示示例数据')}
+  if(!S.sel||!findConcept(S.sel))S.sel=S.concepts[0]&&S.concepts[0].code;render();});}
+function findConcept(code){return S.concepts.concat(S.losers).filter(function(c){return c.code===code})[0]}
+function loadStocks(c){if(!c||S.cache[c.code])return Promise.resolve();S.cache[c.code]='loading';
+ if(!S.live||String(c.code).indexOf('BK')!==0){S.cache[c.code]=(c.stocks||[[c.leader,c.leaderCode||'—',c.leaderPct]]).map(function(a){return{name:a[0],code:a[1],pct:a[2],price:null,flow:null}});return Promise.resolve()}
+ return jsonp(EM+'clist/get?pn=1&pz=12&po=1&np=1&fltt=2&invt=2&fid=f3&fs=b:'+c.code+'&fields=f12,f14,f2,f3,f62').then(function(d){
+  var a=(d.data&&d.data.diff||[]).map(function(x){return{name:x.f14,code:x.f12,price:+x.f2||null,pct:+x.f3||0,flow:(+x.f62||0)/1e8}});
+  S.cache[c.code]=a.length?a:[{name:c.leader,code:c.leaderCode||'—',pct:c.leaderPct,price:null,flow:null,sample:true}];
+ }).catch(function(){S.cache[c.code]=[{name:c.leader,code:c.leaderCode||'—',pct:c.leaderPct,price:null,flow:null,sample:true}]}).then(render)}
+function isWatched(code){return S.watch.some(function(w){return w.code===code})}
+function stockHTML(st,concept){var open=S.expanded['st'+st.code];
+ return '<div class="stock"><button type="button" class="main" data-act="stock" data-code="'+esc(st.code)+'" aria-expanded="'+!!open+'"><div class="name">'+esc(st.name)+(st.sample?' <span class="desc">（示例）</span>':'')+'</div><div class="code">'+esc(st.code)+' · '+esc(concept||'')+(st.price?' · 现价 '+st.price.toFixed(2):'')+'</div></button><span class="pct '+cls(st.pct)+'">'+pct(st.pct)+'</span><button type="button" class="star'+(isWatched(st.code)?' on':'')+'" data-act="star" data-code="'+esc(st.code)+'" data-name="'+esc(st.name)+'" data-pct="'+st.pct+'" data-concept="'+esc(concept||'')+'" aria-label="'+(isWatched(st.code)?'取消自选':'加入自选')+esc(st.name)+'">'+(isWatched(st.code)?'★':'☆')+'</button></div>'
+ +(open?'<div class="detail">'+esc(st.name)+'（'+esc(st.code)+'）涨跌幅 <b class="'+cls(st.pct)+'">'+pct(st.pct)+'</b>'+(st.price?'，现价 '+st.price.toFixed(2):'')+(st.flow!=null?'，主力净流入 '+st.flow.toFixed(2)+' 亿元':'')+'。点右侧星标可'+(isWatched(st.code)?'取消自选':'加入自选')+'，在底部「自选」页查看。</div>':'')}
+function stocksHTML(c){var a=S.cache[c.code];if(!a||a==='loading')return '<p class="note">成分股加载中…</p>';return a.map(function(st){return stockHTML(st,c.name)}).join('')}
+function conceptHTML(c,i){var open=S.expanded['c'+c.code],max=Math.max.apply(null,S.concepts.map(function(x){return Math.abs(x.pct)}).concat([1]));
+ return '<button type="button" class="row" data-act="concept" data-code="'+esc(c.code)+'" aria-expanded="'+!!open+'"><span class="rank'+(i<3?' top':'')+'">'+(i+1)+'</span><span class="grow"><span class="name">'+esc(c.name)+'</span><div class="desc">'+esc(c.desc||'')+'</div><div class="bar"><i style="width:'+Math.min(100,Math.abs(c.pct)/max*100)+'%'+(c.pct<0?';background:#0a9d58':'')+'"></i></div></span><span class="pct '+cls(c.pct)+'">'+pct(c.pct)+'</span><span class="chev">'+(open?'▾ 收起':'▸ 展开')+'</span></button>'
+ +(open?'<div class="detail">领涨股 '+esc(c.leader)+' <b class="'+cls(c.leaderPct)+'">'+pct(c.leaderPct)+'</b> · 主力净流入 '+(+c.flow||0).toFixed(2)+' 亿元 · 上涨 '+(c.up==null?'—':c.up)+' 家 / 下跌 '+(c.down==null?'—':c.down)+' 家</div><div>'+stocksHTML(c)+'</div>':'')}
+function sec(id,title,note,body){var col=S.collapsed[id];return '<section><div class="shead"><h2>'+title+'</h2><button type="button" class="collapse" data-act="collapse" data-id="'+id+'" aria-expanded="'+!col+'">'+(col?'展开 ▸':'收起 ▾')+'</button></div>'+(note?'<p class="note">'+note+'</p>':'')+(col?'':'<div>'+body+'</div>')+'</section>'}
+function tabsHTML(cur,items,act){return '<div class="tabs" role="tablist">'+items.map(function(t){return '<button type="button" role="tab" aria-selected="'+(cur===t[0])+'" class="'+(cur===t[0]?'on':'')+'" data-act="'+act+'" data-v="'+t[0]+'">'+t[1]+'</button>'}).join('')+'</div>'}
+function idxHTML(){return '<div class="idx">'+S.indices.map(function(x){return '<button type="button" data-act="go" data-v="market"><b>'+esc(x.name)+'</b><div class="v '+cls(x.pct)+'">'+(+x.v).toFixed(2)+'</div><span class="'+cls(x.pct)+'">'+pct(x.pct)+'</span></button>'}).join('')+'</div>'}
+function listHTML(){var q=S.query.trim(),a=S.concepts.filter(function(c){return !q||c.name.indexOf(q)>=0||(c.leader||'').indexOf(q)>=0});
+ return a.length?a.map(conceptHTML).join(''):'<div class="empty">没有匹配「'+esc(q)+'」的概念<br><button type="button" class="btn ghost" data-act="clearq">清空搜索</button></div>'}
+function topicsBody(){
+ if(S.tab==='hot')return sec('hot','🔥 热点概念涨幅榜','点任意概念展开成分股，再点收起；可搜索概念或领涨股','<input class="search" id="q" placeholder="搜索概念 / 领涨股，如 数据安全" value="'+esc(S.query)+'"><div id="clist">'+listHTML()+'</div>');
+ if(S.tab==='gain'){var a=S.concepts.slice().sort(function(x,y){return S.sortDesc?y.pct-x.pct:x.pct-y.pct});
+  return sec('gain','📊 概念涨幅榜','当前按涨幅'+(S.sortDesc?'从高到低':'从低到高')+'排序','<button type="button" class="btn ghost" data-act="sort">⇅ 切换为涨幅'+(S.sortDesc?'从低到高':'从高到低')+'</button><div style="height:8px"></div>'+a.map(conceptHTML).join(''))}
+ if(S.tab==='rotation'){var g=[['🔥 强势领涨（≥3%）',function(c){return c.pct>=3}],['🌤 温和上涨（0–3%）',function(c){return c.pct>=0&&c.pct<3}],['🌧 回调走弱（<0%）',function(c){return c.pct<0}]];
+  return g.map(function(x,i){var a=S.concepts.concat(S.losers).filter(x[1]);var seen={},u=a.filter(function(c){return seen[c.code]?false:(seen[c.code]=1)});
+   return sec('rot'+i,x[0],'共 '+u.length+' 个概念，点概念名查看成分股',u.length?'<div class="chips">'+u.map(function(c){return '<button type="button" class="chip" data-act="goStocks" data-code="'+esc(c.code)+'">'+esc(c.name)+' <span class="'+cls(c.pct)+'">'+pct(c.pct)+'</span></button>'}).join('')+'</div>':'<p class="note">暂无此类概念</p>')}).join('')}
+ var sel=findConcept(S.sel)||S.concepts[0];
+ return sec('stocks','🧩 成分股涨幅','先点概念标签切换，再点个股展开详情、点星标加自选','<div class="chips">'+S.concepts.slice(0,10).map(function(c){return '<button type="button" class="chip'+(sel&&c.code===sel.code?' on':'')+'" data-act="chip" data-code="'+esc(c.code)+'">'+esc(c.name)+'</button>'}).join('')+'</div>'+(sel?'<h2>'+esc(sel.name)+' · 成分股</h2>'+stocksHTML(sel):'<p class="note">暂无数据</p>'))}
+function render(){
+ var p=PAGES.filter(function(x){return x[0]===S.page})[0];document.getElementById('pageTitle').textContent=p[2];document.getElementById('pageSub').textContent=p[3];renderSrc();
+ document.getElementById('nav').innerHTML=PAGES.map(function(x){return '<button type="button" class="'+(S.page===x[0]?'on':'')+'" data-act="page" data-v="'+x[0]+'" aria-current="'+(S.page===x[0])+'"><i>'+x[1]+'</i>'+x[2]+(x[0]==='watch'&&S.watch.length?' ('+S.watch.length+')':'')+'</button>'}).join('');
+ var h='';
+ if(S.page==='home')h=sec('hidx','📈 主要指数','点任意指数进入行情页',idxHTML())+sec('htop','🔥 今日热点 TOP5','点概念展开成分股',S.concepts.slice(0,5).map(conceptHTML).join(''))+sec('hquick','⚡ 快捷入口','','<div class="quick"><button type="button" data-act="go" data-v="topics">🔥 查看题材库</button><button type="button" data-act="go" data-v="market">📈 查看行情</button><button type="button" data-act="go" data-v="watch">★ 我的自选（'+S.watch.length+'）</button><button type="button" data-act="refresh">↻ 刷新数据</button></div>');
+ else if(S.page==='topics')h=tabsHTML(S.tab,[['hot','热点概念'],['gain','概念涨幅'],['rotation','题材轮动'],['stocks','成分股']],'tab')+topicsBody();
+ else if(S.page==='market'){var a=S.mtab==='up'?S.concepts:S.losers;
+  h=sec('midx','📈 主要指数','点指数卡片展开涨跌点数',S.indices.map(function(x){var open=S.expanded['i'+x.code];return '<button type="button" class="row" data-act="index" data-code="'+esc(x.code)+'" aria-expanded="'+!!open+'"><span class="grow"><span class="name">'+esc(x.name)+'</span><div class="desc">'+esc(x.code)+(open?' · 涨跌 '+(x.chg>0?'+':'')+(+x.chg).toFixed(2)+' 点':'')+'</div></span><span class="pct '+cls(x.pct)+'">'+(+x.v).toFixed(2)+'</span><span class="'+cls(x.pct)+'">'+pct(x.pct)+'</span><span class="chev">'+(open?'▾':'▸')+'</span></button>'}).join(''))
+  +tabsHTML(S.mtab,[['up','概念涨幅榜'],['down','概念跌幅榜']],'mtab')+sec('mlist',S.mtab==='up'?'🔺 概念涨幅榜':'🔻 概念跌幅榜','点任意概念展开成分股',a.slice(0,15).map(conceptHTML).join(''))}
+ else if(S.page==='watch')h=sec('watch','★ 我的自选',S.watch.length?'点个股展开详情，点星标移除':'',S.watch.length?S.watch.map(function(w){return stockHTML(w,w.concept)}).join('')+'<div style="height:12px"></div><button type="button" class="btn ghost" data-act="clearWatch">清空自选</button>':'<div class="empty">还没有自选股<br><button type="button" class="btn" data-act="go" data-v="topics">去题材库添加</button></div>');
+ else h=sec('me','👤 我的','户晨风的个人主页 · HOT题材库','<div class="setrow"><span>自动刷新（每60秒）</span><button type="button" class="toggle'+(S.auto?' on':'')+'" data-act="auto" aria-pressed="'+S.auto+'">'+(S.auto?'已开启':'已关闭')+'</button></div><div class="setrow"><span>示例数据模式</span><button type="button" class="toggle'+(S.sampleMode?' on':'')+'" data-act="sample" aria-pressed="'+S.sampleMode+'">'+(S.sampleMode?'已开启':'已关闭')+'</button></div><div class="setrow"><span>自选股数量</span><button type="button" class="btn ghost" data-act="go" data-v="watch">'+S.watch.length+' 只，去查看</button></div><div class="setrow"><span>立即刷新数据</span><button type="button" class="btn ghost" data-act="refresh">↻ 刷新</button></div>')
+  +sec('about','ℹ️ 数据来源与说明','点右上角可收起 / 展开本节','<div class="detail">概念榜、成分股与指数优先请求东方财富公开接口 push2.eastmoney.com（概念板块 m:90+t:3、成分股 b:板块代码、指数 ulist）。接口不可用、超时或开启示例模式时，自动改用内置数据并在顶部标注「示例数据」，不会把示例冒充实时行情。所有标签、展开收起与底部导航均可点击切换内容；自选保存在本机浏览器。</div>');
+ document.getElementById('app').innerHTML=h;
+ var q=document.getElementById('q');if(q)q.addEventListener('input',function(){S.query=q.value;document.getElementById('clist').innerHTML=listHTML()});}
+function renderSrc(){document.getElementById('srcBadge').textContent='数据源：'+S.source}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-act]');if(!b)return;var act=b.dataset.act,v=b.dataset.v,code=b.dataset.code;
+ if(act==='page'||act==='go'){S.page=v;window.scrollTo(0,0);render();toast('已切换到「'+PAGES.filter(function(x){return x[0]===v})[0][2]+'」')}
+ else if(act==='tab'){S.tab=v;render();if(v==='stocks')loadStocks(findConcept(S.sel)||S.concepts[0])}
+ else if(act==='mtab'){S.mtab=v;render()}
+ else if(act==='collapse'){S.collapsed[b.dataset.id]=!S.collapsed[b.dataset.id];render()}
+ else if(act==='concept'){var c=findConcept(code);S.expanded['c'+code]=!S.expanded['c'+code];render();if(S.expanded['c'+code])loadStocks(c)}
+ else if(act==='chip'||act==='goStocks'){S.sel=code;S.tab='stocks';S.page='topics';render();loadStocks(findConcept(code))}
+ else if(act==='stock'){S.expanded['st'+code]=!S.expanded['st'+code];render()}
+ else if(act==='index'){S.expanded['i'+code]=!S.expanded['i'+code];render()}
+ else if(act==='star'){if(isWatched(code)){S.watch=S.watch.filter(function(w){return w.code!==code});toast('已取消自选 '+b.dataset.name)}else{S.watch.push({code:code,name:b.dataset.name,pct:+b.dataset.pct,concept:b.dataset.concept});toast('已加入自选 '+b.dataset.name)}try{localStorage.setItem('hot-watch',JSON.stringify(S.watch))}catch(err){}render()}
+ else if(act==='sort'){S.sortDesc=!S.sortDesc;render();toast('已按涨幅'+(S.sortDesc?'从高到低':'从低到高')+'排序')}
+ else if(act==='clearq'){S.query='';render()}
+ else if(act==='clearWatch'){S.watch=[];try{localStorage.removeItem('hot-watch')}catch(err){}render();toast('自选已清空')}
+ else if(act==='refresh'){toast('正在刷新…');load(true)}
+ else if(act==='auto'){S.auto=!S.auto;clearInterval(S.timer);if(S.auto)S.timer=setInterval(function(){load(false)},60000);render();toast('自动刷新已'+(S.auto?'开启（每60秒）':'关闭'))}
+ else if(act==='sample'){S.sampleMode=!S.sampleMode;load(true)}});
+render();load(false);
+</script></body></html>
